@@ -22,7 +22,19 @@ jobs:
           cache: maven
 
       - name: Build
-        run: mvn -B -ntp -DskipTests package
+        run: |
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if mvn -B -ntp -U -DskipTests package 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if ! grep -Fq 'status code: 429' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Maven Central rate limited the build; retrying in $((attempt * 30)) seconds."
+            sleep "$((attempt * 30))"
+          done
 
   selenium:
     needs: build
