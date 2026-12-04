@@ -50,7 +50,7 @@
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
-            <version>11.0.0</version>
+            <version>11.1.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -168,7 +168,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
-                <version>3.7.0</version>
+                <version>3.8.0</version>
                 <configuration>
                     <classpathScope>test</classpathScope>
                 </configuration>
