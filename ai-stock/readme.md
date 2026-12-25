@@ -72,6 +72,12 @@ java -jar ai-stock/target/ai-stock-0.0.1-SNAPSHOT.jar
 
 The packaged app serves the UI and API together at `http://localhost:8080`.
 
+### Deploy to AWS
+
+See [AWS deployment scripts](../scripts/aws/README.md) for a minimal
+Terraform/Terragrunt deployment using EC2 and a CloudFront HTTPS URL, including
+build, update, verification, cost, and cleanup instructions.
+
 ### Test the Endpoints
 
 ```bash
