@@ -69,7 +69,6 @@ public class AndroidDeskClockSetAlarmTest extends MobileAppTestCase {
     }
 
     private void navigateToAlarmTab(AndroidDriver androidDriver, String appPackage) {
-        @SuppressWarnings("null")
         List<By> alarmTabLocators = List.of(
                 By.id(appPackage + ":id/tab_menu_alarm"),
                 By.id(appPackage + ":id/alarm_tab"),
@@ -90,7 +89,6 @@ public class AndroidDeskClockSetAlarmTest extends MobileAppTestCase {
         logger.info("mobile.app.test.deskclock.alarm_tab.opened | locator=not_found_assuming_default_tab");
     }
 
-    @SuppressWarnings("null")
     private void createAlarmViaUi(AndroidDriver androidDriver, String appPackage, int hour, int minute) {
         List<By> addAlarmLocators = List.of(
                 By.id(appPackage + ":id/fab"),
@@ -184,7 +182,6 @@ public class AndroidDeskClockSetAlarmTest extends MobileAppTestCase {
         }
     }
     
-    @SuppressWarnings("null")
     private boolean waitForDeskClockReady(AndroidDriver androidDriver, String appPackage, int timeoutSeconds) {
         List<By> readyLocators = List.of(
                 By.id(appPackage + ":id/alarm_recycler_view"),
