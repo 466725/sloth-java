@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 import core.TestGroups;
 import core.mobile.MobileAppTestCase;
@@ -18,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 public class AndroidDeskClockSetAlarmTest extends MobileAppTestCase {
     private static final Logger logger = LogManager.getLogger(AndroidDeskClockSetAlarmTest.class.getName());
     private static final int TARGET_ALARM_HOUR = 7;
@@ -27,7 +28,7 @@ public class AndroidDeskClockSetAlarmTest extends MobileAppTestCase {
 
     @Test(priority = 7, groups = {TestGroups.UI_MOBILE_APP})
     public void shouldSetDeskClockAlarm() {
-        Assert.assertTrue(driver instanceof AndroidDriver, "Expected AndroidDriver session.");
+        assertThat(driver).as("Expected AndroidDriver session.").isInstanceOf(AndroidDriver.class);
         AndroidDriver androidDriver = (AndroidDriver) driver;
         List<String> deskClockPackages = getDeskClockPackages();
         List<String> errors = new ArrayList<>();
@@ -62,10 +63,9 @@ public class AndroidDeskClockSetAlarmTest extends MobileAppTestCase {
             }
         }
 
-        Assert.assertTrue(
-                alarmSet,
-                "Failed to set 7:00 AM alarm in Android Desk Clock. Tried packages: " + deskClockPackages + ". Details: " + errors
-        );
+        assertThat(alarmSet)
+                .as("Failed to set 7:00 AM alarm in Android Desk Clock. Tried packages: " + deskClockPackages + ". Details: " + errors)
+                .isTrue();
     }
 
     private void navigateToAlarmTab(AndroidDriver androidDriver, String appPackage) {

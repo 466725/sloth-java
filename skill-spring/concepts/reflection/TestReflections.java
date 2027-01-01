@@ -1,12 +1,13 @@
 package reflection;
 
 import polymorphism.Dog;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Arrays;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Demonstrates basic Java reflection operations using the {@link Dog} class.
@@ -19,13 +20,13 @@ public class TestReflections {
     public void shouldPrintClassNames() {
         System.out.println("Dog class full name: " + dogClass.getName());
         System.out.println("Dog class simple name: " + dogClass.getSimpleName());
-        Assert.assertEquals(dogClass.getName(), dog.getClass().getName());
+        assertThat(dogClass.getName()).isEqualTo(dog.getClass().getName());
     }
 
     @Test
     public void shouldPrintClassMetadata() {
         System.out.println("Dog class simple name: " + dogClass.getSimpleName());
-        Assert.assertTrue(dogClass.getConstructors().length > 0, "Expected at least one constructor");
+        assertThat(dogClass.getConstructors()).isNotEmpty();
         System.out.println("Dog class constructor name: " + dogClass.getConstructors()[0].getName());
         System.out.println("Dog class annotated interfaces: " + Arrays.toString(dogClass.getAnnotatedInterfaces()));
     }
@@ -36,7 +37,7 @@ public class TestReflections {
         System.out.println("Dog class declared methods: " + Arrays.toString(declaredMethods));
 
         Method sleepMethod = dogClass.getDeclaredMethod("sleep");
-        Assert.assertNotNull(sleepMethod, "Expected private method 'sleep' to exist");
+        assertThat(sleepMethod).isNotNull();
         System.out.println("Discovered private method: " + sleepMethod.getName());
     }
 
@@ -45,6 +46,6 @@ public class TestReflections {
         Method sleepMethod = dogClass.getDeclaredMethod("sleep");
         sleepMethod.setAccessible(true);
         sleepMethod.invoke(dog);
-        Assert.assertTrue(sleepMethod.canAccess(dog), "Expected reflective access to be enabled");
+        assertThat(sleepMethod.canAccess(dog)).isTrue();
     }
 }

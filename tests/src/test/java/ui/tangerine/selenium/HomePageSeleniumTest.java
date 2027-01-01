@@ -2,11 +2,12 @@ package ui.tangerine.selenium;
 
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 import core.GuiTestCase;
 import core.TestGroups;
 import webpages.selenium.SeleniumBasePage;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class HomePageSeleniumTest extends GuiTestCase {
     final static Logger logger = LogManager.getLogger(HomePageSeleniumTest.class.getName());
@@ -19,7 +20,7 @@ public class HomePageSeleniumTest extends GuiTestCase {
         homepage = SeleniumBasePage.gotoHomePage("Tangerine");
         String title = driver.getTitle();
         logger.info("ui.web.tangerine.home.verify_title.state | title=" + title);
-        Assert.assertNotNull(title, "Title verification failed: title is null");
-        Assert.assertTrue(title != null && title.contains("Tangerine"), "Title verification failed");
+        assertThat(title).as("Title verification failed: title is null").isNotNull();
+        assertThat(title).as("Title verification failed").contains("Tangerine");
     }
 }

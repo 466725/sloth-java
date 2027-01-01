@@ -1,10 +1,11 @@
 package ui.tangerine.cucumber;
 
 import io.cucumber.core.cli.Main;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.Objects;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class CucumberRunnerTest {
     @Test
@@ -13,6 +14,6 @@ public class CucumberRunnerTest {
                 new String[]{"--glue", "ui.tangerine.cucumber", "--plugin", "pretty", "classpath:features"},
                 Objects.requireNonNull(Thread.currentThread().getContextClassLoader()));
 
-        Assert.assertEquals(exitStatus, (byte) 0, "Cucumber scenarios failed");
+        assertThat(exitStatus).as("Cucumber scenarios failed").isZero();
     }
 }

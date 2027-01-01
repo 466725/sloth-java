@@ -1,7 +1,8 @@
 package selfhealing;
 
-import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class LocatorHealerTest {
 
@@ -21,9 +22,9 @@ public class LocatorHealerTest {
                 .build();
 
         HealedSelector healed = LocatorHealer.healHtml(html, "#login", hints, 200, 0.20);
-        Assert.assertNotNull(healed, "Expected a healed selector");
-        Assert.assertTrue(healed.selector().contains("login_button"), "Healed selector should target the login button");
-        Assert.assertTrue(healed.score() >= 0.20, "Expected a score above the test threshold");
+        assertThat(healed).as("Expected a healed selector").isNotNull();
+        assertThat(healed.selector()).as("Healed selector should target the login button").contains("login_button");
+        assertThat(healed.score()).as("Expected a score above the test threshold").isGreaterThanOrEqualTo(0.20);
     }
 }
 

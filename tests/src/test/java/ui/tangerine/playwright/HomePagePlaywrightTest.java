@@ -2,12 +2,13 @@ package ui.tangerine.playwright;
 
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 import core.PlaywrightGuiTestCase;
 import core.TestGroups;
 import webpages.playwright.PlaywrightBasePage;
 import webpages.playwright.tangerine.HomePage;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class HomePagePlaywrightTest extends PlaywrightGuiTestCase {
     final static Logger logger = LogManager.getLogger(HomePagePlaywrightTest.class.getName());
@@ -19,6 +20,6 @@ public class HomePagePlaywrightTest extends PlaywrightGuiTestCase {
         logger.info("ui.web.tangerine.home.verify_title.start");
         homepage = PlaywrightBasePage.gotoHomePage(page);
         logger.info("ui.web.tangerine.home.verify_title.state | title=" + page.title());
-        Assert.assertTrue(page.title().contains("Tangerine"), "Title verification failed");
+        assertThat(page.title()).as("Title verification failed").contains("Tangerine");
     }
 }

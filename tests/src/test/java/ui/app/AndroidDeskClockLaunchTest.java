@@ -3,7 +3,6 @@ package ui.app;
 import io.appium.java_client.android.AndroidDriver;
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
-import org.testng.Assert;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 import core.TestGroups;
@@ -11,6 +10,8 @@ import core.mobile.MobileAppTestCase;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class AndroidDeskClockLaunchTest extends MobileAppTestCase {
     private static final Logger logger = LogManager.getLogger(AndroidDeskClockLaunchTest.class.getName());
@@ -35,16 +36,15 @@ public class AndroidDeskClockLaunchTest extends MobileAppTestCase {
         }
 
         logger.info("mobile.app.test.adb_verify.result | detected=" + adbDeviceDetected + " | status=" + connectivityStatus);
-        Assert.assertTrue(
-                adbDeviceDetected,
-                "Expected docker adb verification to detect at least one connected Android device. "
-                        + "Ensure the emulator container is running and reachable."
-        );
+        assertThat(adbDeviceDetected)
+                .as("Expected docker adb verification to detect at least one connected Android device. "
+                        + "Ensure the emulator container is running and reachable.")
+                .isTrue();
     }
 
     @Test(priority = 5, groups = {TestGroups.UI_MOBILE_APP})
     public void shouldLaunchDeskClockApp() {
-        Assert.assertTrue(driver instanceof AndroidDriver, "Expected AndroidDriver session.");
+        assertThat(driver).as("Expected AndroidDriver session.").isInstanceOf(AndroidDriver.class);
         AndroidDriver androidDriver = (AndroidDriver) driver;
         List<String> deskClockPackages = getDeskClockPackages();
 
@@ -69,6 +69,8 @@ public class AndroidDeskClockLaunchTest extends MobileAppTestCase {
             }
         }
 
-        Assert.assertTrue(launched, "Failed to launch Android Desk Clock. Tried packages: " + deskClockPackages + ". Details: " + launchErrors);
+        assertThat(launched)
+                .as("Failed to launch Android Desk Clock. Tried packages: " + deskClockPackages + ". Details: " + launchErrors)
+                .isTrue();
     }
 }

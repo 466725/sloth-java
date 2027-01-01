@@ -9,8 +9,9 @@ import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
-import org.testng.Assert;
 import webpages.playwright.PlaywrightBasePage;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class HomePageSteps {
     private Playwright playwright;
@@ -38,6 +39,6 @@ public class HomePageSteps {
 
     @Then("the page title should contain {string}")
     public void verifyTitle(String expected) {
-        Assert.assertTrue(page.title().contains(expected), "Unexpected title: " + page.title());
+        assertThat(page.title()).as("Unexpected title: " + page.title()).contains(expected);
     }
 }

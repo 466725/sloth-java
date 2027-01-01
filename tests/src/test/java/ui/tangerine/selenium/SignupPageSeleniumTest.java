@@ -2,7 +2,6 @@ package ui.tangerine.selenium;
 
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 import core.GuiTestCase;
 import core.TestGroups;
@@ -10,7 +9,7 @@ import webpages.selenium.SeleniumBasePage;
 import webpages.selenium.tangerine.SigninPage;
 import webpages.selenium.tangerine.SignupPage;
 
-import java.util.Objects;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class SignupPageSeleniumTest extends GuiTestCase {
     protected final static Logger logger = LogManager.getLogger(SignupPageSeleniumTest.class.getName());
@@ -25,6 +24,6 @@ public class SignupPageSeleniumTest extends GuiTestCase {
         signinPage = (SigninPage) SeleniumBasePage.gotoHomePage("Tangerine").gotoSigninPage();
         signupPage = signinPage.gotoSignupPage();
         logger.info("ui.web.tangerine.signup.verify_title.state | title=" + driver.getTitle());
-        Assert.assertTrue(Objects.requireNonNull(driver.getTitle()).contains("Tangerine"), "Title verification failed");
+        assertThat(driver.getTitle()).as("Title verification failed").contains("Tangerine");
     }
 }

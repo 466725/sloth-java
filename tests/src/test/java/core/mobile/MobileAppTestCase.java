@@ -4,13 +4,14 @@ import io.appium.java_client.android.options.UiAutomator2Options;
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import org.openqa.selenium.WebDriver;
-import org.testng.Assert;
 import utils.CommandUtils;
 
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 public abstract class MobileAppTestCase extends MobileTestCase {
     public static final String ANDROID_CONNECTIVITY_READY_PROPERTY = "mobile.android.connectivity.ready";
@@ -63,7 +64,9 @@ public abstract class MobileAppTestCase extends MobileTestCase {
                         new String[]{"docker", "inspect", "-f", "{{.State.Running}}", mobileContainerName},
                         DOCKER_COMMAND_TIMEOUT_SECONDS
                 ).trim().toLowerCase();
-                Assert.assertEquals(dockerStatus, "true", "Docker container '" + mobileContainerName + "' is not running. inspect output: " + dockerStatus);
+                assertThat(dockerStatus)
+                        .as("Docker container '%s' is not running. inspect output: %s", mobileContainerName, dockerStatus)
+                        .isEqualTo("true");
 
                 String adbOutput = CommandUtils.runCommand(
                         new String[]{"docker", "exec", mobileContainerName, "adb", "devices"},
